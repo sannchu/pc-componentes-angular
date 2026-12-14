@@ -1,0 +1,60 @@
+<div class="card" style="width: 18rem;" (click)="this._router.navigate(['/Producto/', producto()!._id])">
+    <div [id]="'carouselProducto-' + producto()!._id" class="carousel slide">
+        <div class="carousel-indicators">
+            @for(imagen of producto()!.imagenes; track $index)
+            {
+                <button type="button" 
+                        [attr.data-bs-target]="'#carouselProducto-' + producto()!._id"
+                        [attr.data-bs-slide-to]="$index"
+                        [ngClass]="{'active': $index === 0}"                         
+                        [aria-current]="$index === 0 ? 'true' : 'false'" 
+                        [attr.aria-label]="'Slide ' + ($index + 1)"                        
+                        >
+
+                </button>                                    
+            }
+        </div>
+        <div class="carousel-inner">
+            @for(imagen of producto()!.imagenes; track $index)
+            {
+                <div [ngClass]="{ 'carousel-item': true, 'active': $index === 0 }">
+                    <img [src]="imagen" class="d-block w-100" [alt]="'Imagen ' + ($index + 1)" />
+                </div>
+            }
+        </div>
+        <button class="carousel-control-prev" type="button" [attr.data-bs-target]="'#carouselProducto-' + producto()!._id" [attr.data-bs-slide]="'prev'">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" [attr.data-bs-target]="'#carouselProducto-' + producto()!._id" [attr.data-bs-slide]="'next'">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <div class="card-body">
+        <h5 class="card-title">{{producto()!.nombre}}</h5>
+        
+        @if (producto()!.descuento.tieneDescuento)
+        {
+            <p class="card-text">
+                <strong><span style="color:'red'"> {{ producto()!.precio - (producto()!.precio * producto()!.descuento.porcentaje! / 100) }} €</span></strong> <small> PVPR<span style="text-decoration: 'line-through'"> {{ producto()!.precio }} €</span> </small>
+            </p>                    
+        }
+        @else {
+            <p class="card-text"><strong>{{producto()!.precio}} €</strong></p>
+        }
+        
+
+
+        <p class="card-text">
+            @for(i of [1,2,3,4,5]; track $index)
+            {
+                <i class="fa-solid fa-star" [ngStyle]="{'color': i < Math.floor(producto()!.valoracionMedia) ? '#ffc107' : '#6c757d' }"></i>
+            }
+            ( {{ producto()!.opiniones?.length ?? 0 }} )
+        </p>
+        
+        <p class="card-text">Vendido por <strong>{{producto()!.vendedor}}</strong></p>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+<div class="container">
+        <div class="row">
+            <div class="col-2">
+                <img src="/imagenes/logo_pccomponentes.png" alt="logo"  class="img-fluid" style="cursor: pointer;" (click)="this._router.navigate(['/'])"/>
+            </div>
+
+            <div class="col-2">
+                 <app-off-canvas-cats [categorias]="categorias()"></app-off-canvas-cats>
+            </div>
+
+            <!-- {/* .... caja de busqueda y dropdown de catalogo.....*/} -->
+            <div class="col-4">
+              <div class="d-flex flex-row justify-content-between mt-5 mb-4">
+
+                <div class="dropdown">
+                  <button class="btn btn-outline-secondary dropdown-toggle" 
+                        type="button" 
+                        style="border-radius: '0'" 
+                        id="dropdownMenuButton1" 
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    Todo el Catálogo
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item">Todo el Catálogo</a></li>
+                    <li><a class="dropdown-item">Reacondicionados</a></li>
+                  </ul>
+                </div>
+
+                <div class="input-group w-100">
+                  <input type="search" class="form-control" style="border-radius: '0'" placeholder="Buscar" aria-label="Buscar" />
+                  <button class="btn btn-outline-secondary" style="border-radius: '0'" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- {/* .... botones de inicio sesion y carrito compra.....*/} -->
+            <div class="col-4">
+                <div class="d-flex flex-row justify-content-end mt-5 mb-4">
+                    <button class="btn btn-outline-secondary btn-sm"><img src="/imagenes/icono_stars.png" alt="icono stars" /> Buscar con IA</button>
+
+                    <app-sesion-button  
+                                  [sesionIniciada]="sesionIniciada()"
+                                  [email]="cliente()?.cuenta.email || ''" 
+                                  [icono]="cliente()?.cuenta.imagenAvatar || ''" />
+                  
+                    <button class="btn btn-light btn-sm position-relative"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#offcanvasCarrito"
+                            aria-controls="offcanvasCarrito">
+                        <i class="fa-solid fa-cart-shopping position-relative"></i> Mi Cesta
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                          {{ cantidadItems() }}
+                        </span>                        
+                    </button>
+                    
+                    <!-- {/* <button class="btn btn-light btn-sm"
+                            onClick={()=>{
+                              const offcanvasCarrito=document.getElementById('offcanvasCarrito');
+                              const bootstrapOffcanvas = new window.bootstrap.Offcanvas(offcanvasCarrito);
+                              bootstrapOffcanvas.show();
+                            }} >
+                        <i class="fa-solid fa-cart-shopping position-relative"></i> Mi Cesta
+                    </button> */} -->
+                    
+                </div>
+                
+            </div>
+        </div>
+
+    </div>

@@ -1,0 +1,41 @@
+<aside [ngClass]="{ 'panel-subcategorias':true, 'abierto':  categoriaSeleccionada() ? true : false  }" [aria-hidden]="!categoriaSeleccionada()">
+
+    @if(categoriaSeleccionada()) 
+    {
+        <div class="panel-subcategorias-header">
+            <h5>{{categoriaSeleccionada()!.nombre}}</h5>
+            <button type="button"
+                    class="btn-close"
+                    aria-label="Cerrar subcategorias"
+                    (click)="CerrarPanelSubCats()"
+                    /* onClick={onClose}  */
+            ></button>
+        </div>
+        <hr >
+        @if(subcategorias.isLoading()){
+            <p>Cargando subcategorías...</p>
+        }
+        @if(subcategorias.error()){
+            <p>Error al cargar subcategorías.</p>
+        }
+        @if(subcategorias.value() && !subcategorias.isLoading() && !subcategorias.error())
+        {        
+            <div class="panel-subcategorias-body">
+                <ul class="list-unstyled m-0">
+                    @let subcategoriasList = subcategorias.value()!.datos.categorias;
+                    @for(subcategoria of subcategoriasList; track subcategoria._id) 
+                    {
+                        <app-dropdown-sub-cats
+                            [subcategoria]="subcategoria"
+                            [abierta]="subcategoriaAbierta()?._id === subcategoria._id"
+                            (changeCatAbiertaEvent)="ChangeCatAbierta($event)"
+    
+                        />
+                    }
+                </ul>
+    
+            </div>
+        }
+    }
+
+</aside>

@@ -1,0 +1,30 @@
+<ul class="list-group list-group-flush">
+    @for(categoria of categorias(); track categoria._id)
+    {
+            <!--  en el onClick de cada categoria padre deberemos cargar el correspondiente listado de subcats-2º orden -->
+            <li class="list-group-item"
+                style="cursor: pointer"
+                (click)="SetCategoriaSeleccionada(categoria)"
+            >
+
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                    <!-- icono y nombre categoria -->
+                    <div>
+                        @if( categoria.icon)
+                        {
+                            <img [src]="categoria.icon"
+                                 [alt]="categoria.nombre" 
+                                 class="me-2"
+                                 style="width: 20px; height: 20px;" />
+                        }
+                        <span>{{categoria.nombre}}</span>
+                    </div>
+
+                    <!-- {/* flecha de navegación */} -->
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                </div>
+
+            </li>
+    }
+</ul>

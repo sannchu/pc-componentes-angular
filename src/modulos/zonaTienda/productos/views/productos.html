@@ -1,0 +1,37 @@
+<!-- <h1><strong>Productos de categoria {{ nombreCat() }} con id: {{ idCategoria() }} - Página: {{ pagina() }} - Num Prods por Página: {{ numProdsPagina() }}</strong></h1>
+<p>Aqui se mostraran los productos de la categoria seleccionada: {{ nombreCat() }}</p>
+@if(isLoading()) {
+
+    <p>Cargando productos...</p>
+}
+@else {
+    @if(errorsInPetProductos()) {
+        <p>Error al cargar productos: {{ errorsInPetProductos()?.message }}</p>
+    }
+    @else { 
+        <ul>
+            @for(producto of productos(); track producto._id) 
+            {
+                <li>{{ producto.nombre }} - {{ producto.precio }}</li>
+            }@empty {
+                <p>No hay productos disponibles.</p>
+            }
+        </ul>
+    }
+}
+    -->
+<div class="d-flex flex-column justify-content-center align-items-center ">
+@if(productos().length === 0){
+    <div class="text-muted">No hay productos en esta categoría</div>
+}
+@else {
+        <div class="productos-cat-grid">
+            @for(producto of productos(); track producto._id)
+            {
+                <div class="producto-cat-item">
+                    <app-miniproducto [producto]="producto" />
+                </div>
+            }
+        </div>
+}
+</div>

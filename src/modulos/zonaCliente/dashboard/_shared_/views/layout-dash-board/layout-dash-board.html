@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="row">
+        <div class="col-3">
+            @for(option of dashBoardOptions; track $index)
+            {
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item dash-option">
+                        <span style="font-size: 0.875rem; font-weight: 600;"><i class={{option.icono}}></i> {{option.label}}</span>
+                    </li>
+                    @for(subOption of option.subOpciones; track $index)
+                    {
+                        <li class="list-group-item dash-option"
+                            style="border: none; padding: 0.5rem 1rem;"
+                            (click)="CargarOpcDashBoard(subOption)"
+                        >
+                            <span class="text-muted"><small>{{subOption.label}}</small></span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="col-9">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

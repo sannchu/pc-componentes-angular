@@ -1,0 +1,48 @@
+<div class="mt-5 mb-4">
+    <button class="btn btn-otuline-secondary" 
+            type="button" 
+            data-bs-toggle="offcanvas" 
+            data-bs-target="#offcanvasWithBothOptions" 
+            aria-controls="offcanvasWithBothOptions">
+                <i class="fa-solid fa-bars"></i> Todas las categorias
+    </button>
+
+    <!-- @if(isLoadingCategorias()) 
+    {
+        <div class="d-flex flex-row justify-content-center align-items-center p-5">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+            <p class="mt-3">Cargando categorías...</p>
+        </div>
+    }
+    @else { -->
+            <div class="offcanvas offcanvas-start" 
+                data-bs-scroll="true" 
+                tabIndex="-1" 
+                id="offcanvasWithBothOptions" 
+                aria-labelledby="offcanvasWithBothOptionsLabel"
+                ref={offcanvasRef}>
+        
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="offcanvasWithBothOptionsLabel">Campañas y ofertas</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <hr>
+<!-- 
+                    @if(!errorLoadingCategorias()) {
+                       <p>Error al cargar categorías: {{ categoriasRef.error() | json }}</p>
+                    } @else {   -->
+                        <div class="offcanvas-body">
+                            <h3><strong>Categorias</strong></h3>
+                            <app-lista-categorias [categorias]="categorias()" (categoriaSelecEvent)="CargarSubCats($event)"/>
+            
+                        </div>
+                        <!-- {/* .... componente panel para cargar categorias de 2º orden .... */} -->
+                        @if(categoriaSeleccionada()) {
+                            <app-panel-sub-cats [categoriaSeleccionada]="categoriaSeleccionada()" (cerrarPanelSubCatsEvent)="CerrarPanelSubCats()"/>
+                        }
+                    
+            </div>        
+        <!-- } -->
+</div>

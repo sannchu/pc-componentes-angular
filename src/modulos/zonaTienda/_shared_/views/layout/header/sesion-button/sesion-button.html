@@ -1,0 +1,22 @@
+<button class="btn btn-light btn-sm" (click)="HandlerClickBotonSesion()">
+    
+        @if(sesionIniciada()) 
+        { 
+        <div class="d-flex d-flex flex-row justify-content-between align-items-center">
+            @if(icono() && icono() !== '') 
+            {
+                <img [src]="icono()" alt="avatar" class="img-fluid rounded-circle" style="width:20px; height:20px" />
+            }
+            @else
+            {
+                <i class="fa-regular fa-user"></i>
+            }
+            <span class="ms-2">{{ email() }}</span>
+        </div>
+        }
+        @else 
+        {
+            <i class="fa-regular fa-user"></i> Mi Cuenta
+        }
+        
+</button>

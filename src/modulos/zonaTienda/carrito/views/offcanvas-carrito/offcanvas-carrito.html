@@ -1,0 +1,38 @@
+<div class="offcanvas offcanvas-end" 
+    tabIndex="-1" 
+    id="offcanvasCarrito"
+    aria-labelledby="offcanvasRightLabel"
+    >
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasRightLabel">Mi Cesta</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <hr>
+        <div class="offcanvas-body">
+            @for(itemPedido of carrito().itemsPedido; track itemPedido.producto._id)
+            {
+                    <app-mini-producto-off-canvas  [producto]="itemPedido.producto" [cantidad]="itemPedido.cantidad"/>
+                                                    
+            } @empty {
+                <div class="d-flex flex-column justify-content-center align-items-center">
+                    <h5 class="text-center">Tu carrito está vacío</h5>
+                    <p class="text-center">Explora multitud de artículos a buen precio</p>
+                    <p class="text-center">desde nuestra página principal</p>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="offcanvas" aria-label="Close">Explora artículos</button>
+                </div>
+            }
+            
+            @if(carrito().itemsPedido.length > 0)
+            {
+                <hr>     
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                    <p><small>Unidades:</small></p>
+                    <p><small><strong>{{carrito().unidadesPedido}}</strong></small></p>
+                </div>
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                    <p><small>Total:</small></p>
+                    <p><strong>{{carrito().total}}€</strong></p>
+                </div>
+            }
+        </div>
+</div>     

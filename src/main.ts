@@ -1,7 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
-import { LoginRegistro } from './modulos/zonaCliente/auth/views/login-registro/login-registro';
+import { appConfig } from './app_init/app.config';
+import { Layout } from './modulos/zonaTienda/_shared_/views/layout/layout';
 
-bootstrapApplication(LoginRegistro, appConfig)
+bootstrapApplication(Layout, appConfig)
   .catch((err) => console.error(err));

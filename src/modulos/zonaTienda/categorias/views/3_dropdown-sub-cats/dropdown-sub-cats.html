@@ -1,0 +1,48 @@
+<li class="panel-subcategorias-grupo">
+    <div [ngClass]="{'panel-subcategorias-item': true, 'abierto': abierta() }"
+            role="button"
+            [aria-expanded]="abierta()"
+            (click)="CambiarAbierta()"
+            /* onClick={onClick} */
+    >
+        <span>{{subcategoria()!.nombre}}</span>
+        @if(hijasRef.isLoading()){
+            <p>Cargando subcategorías...</p>
+        }
+        @if(hijasRef.error()){
+            <p>Error al cargar subcategorías.</p>
+        }
+        @if(hijasRef.value() && !hijasRef.isLoading() && !hijasRef.error()){
+            @let hijas = hijasRef.value()!.datos.categorias;        
+            @if(hijas && hijas.length > 0)
+            { 
+                <i class="fa-solid fa-chevron-down panel-subcategorias-chevron"></i> 
+            }
+        }
+    </div>
+
+    <!-- {/* contenedor que anima su altura de 0 a auto con css grid (ver .css) */} -->
+    <div [ngClass]="{'panel-tercer-nivel': true, 'abierto': abierta() }">
+        <div class="panel-tercer-nivel-contenido">
+            <ul class="dropdown-menu show position-static w-100 shadow-sm">
+                @if(hijasRef.value() && !hijasRef.isLoading() && !hijasRef.error()){
+                    @let hijas = [ subcategoria()!, ...hijasRef.value()!.datos.categorias];      
+
+                    @for(hija of hijas; track hija._id)
+                    {
+                        <li>
+                            <button type="button"
+                                    class="dropdown-item"
+                                    (click)="RecuperarProductos(hija)"
+                            >
+                                {{hija.nombre}}
+                            </button>
+                        </li>
+                    }@empty{
+                        <li><span class="dropdown-item-text text-muted">No hay subcategorías</span></li>
+                }
+                }
+            </ul>
+        </div>
+    </div>
+</li> 
