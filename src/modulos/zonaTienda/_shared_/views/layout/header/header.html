@@ -46,6 +46,11 @@
                                   [icono]="cliente()?.cuenta.imagenAvatar || ''" />
                   
                     <button class="btn btn-light btn-sm position-relative"
+                            [class.border-primary]="arrastrandoSobreCesta()"
+                            [class.border-2]="arrastrandoSobreCesta()"
+                            (dragover)="OnDragOverCesta($event)"
+                            (dragleave)="arrastrandoSobreCesta.set(false)"
+                            (drop)="OnDropCesta($event)"
                             data-bs-toggle="offcanvas"
                             data-bs-target="#offcanvasCarrito"
                             aria-controls="offcanvasCarrito">

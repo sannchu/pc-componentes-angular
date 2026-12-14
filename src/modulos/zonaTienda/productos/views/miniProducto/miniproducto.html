@@ -1,4 +1,8 @@
-<div class="card" style="width: 18rem;" (click)="this._router.navigate(['/Producto/', producto()!._id])">
+<div class="card" style="width: 18rem;"
+    (click)="this._router.navigate(['/Producto/', producto()!._id])"
+    draggable="true"
+    (dragstart)="SetProductoToDrag($event, producto()!._id)"
+>
     <div [id]="'carouselProducto-' + producto()!._id" class="carousel slide">
         <div class="carousel-indicators">
             @for(imagen of producto()!.imagenes; track $index)
